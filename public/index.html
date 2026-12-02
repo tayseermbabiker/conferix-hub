@@ -97,10 +97,10 @@
         /* ── Floating glass nav ── */
         .nav-shell {
             position: sticky;
-            top: 16px;
+            top: 12px;
             z-index: 100;
             padding: 0 24px;
-            margin-top: 24px;
+            margin-top: 16px;
         }
 
         .nav {
@@ -110,7 +110,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 24px;
-            padding: 12px 14px 12px 24px;
+            padding: 10px 12px 10px 22px;
             border-radius: 18px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -120,7 +120,7 @@
         }
 
         .logo {
-            font-size: 30px;
+            font-size: 28px;
             font-weight: 800;
             letter-spacing: -1px;
             text-decoration: none;
@@ -218,17 +218,16 @@
         .hero {
             position: relative;
             text-align: center;
-            padding: 110px 24px 0;
-            min-height: 620px;
+            padding: clamp(20px, 5vh, 64px) 24px clamp(48px, 8vh, 96px);
             overflow: hidden;
         }
 
         .hero-title {
-            font-size: clamp(48px, 9vw, 104px);
+            font-size: clamp(38px, min(7vw, 8.4vh), 92px);
             font-weight: 800;
             line-height: 0.98;
             letter-spacing: -0.045em;
-            margin-bottom: 28px;
+            margin-bottom: clamp(12px, 2.2vh, 22px);
             position: relative;
             z-index: 2;
         }
@@ -240,9 +239,9 @@
         }
 
         .hero-sub {
-            font-size: clamp(17px, 2vw, 21px);
+            font-size: clamp(16px, 1.8vw, 19px);
             color: var(--text-soft);
-            margin-bottom: 44px;
+            margin-bottom: clamp(18px, 3.4vh, 32px);
             position: relative;
             z-index: 2;
         }
@@ -260,7 +259,7 @@
             position: absolute;
             left: 0; right: 0; bottom: 0;
             width: 100%;
-            height: 340px;
+            height: 75%;
             z-index: 1;
             pointer-events: none;
         }
@@ -277,8 +276,8 @@
         .regions {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            margin-top: -40px;
+            gap: 28px;
+            margin-top: -32px;
             position: relative;
             z-index: 3;
         }
@@ -305,7 +304,7 @@
             position: relative;
             border-radius: 14px 14px 0 0;
             overflow: hidden;
-            aspect-ratio: 4 / 3;
+            height: clamp(100px, calc(32vh - 70px), 240px);
             background: #1a2638;
         }
         .region-photo img {
@@ -320,20 +319,20 @@
             position: relative;
             background: var(--white);
             margin: 0 -12px;
-            padding: 26px 34px 32px;
+            padding: clamp(12px, 2.4vh, 24px) 30px clamp(14px, 2.6vh, 26px);
             border-radius: 0;
         }
 
         .region-badge {
             position: absolute;
-            top: -20px;
-            right: 26px;
+            top: -18px;
+            right: 22px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 16px;
+            padding: 7px 14px;
             border-radius: 999px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--white);
             background: rgba(40, 46, 60, 0.92);
@@ -343,21 +342,21 @@
         .region-badge svg { width: 16px; height: 16px; stroke: var(--gold); }
 
         .region-num {
-            font-size: 52px;
+            font-size: clamp(22px, 3.8vh, 38px);
             font-weight: 800;
             letter-spacing: -0.04em;
             color: var(--card-grey);
             line-height: 1;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .region-name {
-            font-size: clamp(36px, 4.4vw, 52px);
+            font-size: clamp(28px, min(3.6vw, 5.2vh), 46px);
             font-weight: 800;
             letter-spacing: -0.04em;
             line-height: 1.05;
             color: var(--ink);
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .region-row {
@@ -368,7 +367,7 @@
         }
 
         .region-cities {
-            font-size: 18px;
+            font-size: 16px;
             color: #4A5568;
         }
 
@@ -392,7 +391,7 @@
         /* ── Impact banner ── */
         .impact {
             display: block;
-            margin: 36px 0 0;
+            margin: 48px 0 0;
             padding: 12px;
             border-radius: 26px;
             text-decoration: none;
@@ -531,16 +530,24 @@
             .nav-links .mobile-only a::after { display: none; }
 
             .wrap { padding: 0 16px; }
-            .hero { padding: 72px 16px 0; min-height: 540px; }
-            .hero-title { margin-bottom: 20px; }
-            .hero-sub { margin-bottom: 32px; }
-            .hero-ctas { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
-            .skyline { height: 220px; }
+            .hero { padding: 32px 16px 44px; }
+            .hero-title { font-size: clamp(36px, 10.5vw, 46px); margin-bottom: 12px; }
+            .hero-sub { font-size: 15px; margin-bottom: 20px; }
+            .hero-ctas { flex-direction: row; justify-content: center; gap: 10px; }
+            .hero-ctas .btn { padding: 12px 20px; font-size: 14px; }
+            .skyline { height: 60%; }
 
-            .regions { grid-template-columns: 1fr; gap: 24px; margin-top: -20px; }
-            .region-body { padding: 24px 24px 26px; }
-            .region-num { font-size: 40px; }
-            .region-cities { font-size: 16px; }
+            /* Compact horizontal region cards so both fit on the first screen */
+            .regions { grid-template-columns: 1fr; gap: 14px; margin-top: -16px; }
+            .region-card { flex-direction: row; padding: 8px; border-radius: 18px; }
+            .region-photo { width: 36%; height: auto; min-height: 118px; border-radius: 12px; flex-shrink: 0; }
+            .region-body { margin: 0 0 0 8px; padding: 12px 14px; border-radius: 12px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+            .region-badge { display: none; }
+            .region-num { font-size: 20px; margin-bottom: 2px; }
+            .region-name { font-size: 26px; margin-bottom: 4px; }
+            .region-cities { font-size: 13px; line-height: 1.4; }
+            .region-arrow { width: 34px; height: 34px; font-size: 16px; }
+            .impact { margin-top: 32px; }
 
             .impact { padding: 8px; }
             .impact-copy { padding: 32px 22px 34px; }
@@ -640,7 +647,7 @@
             <section class="regions" id="regions" aria-label="Regions">
                 <a href="/uae/" class="region-card">
                     <div class="region-photo">
-                        <img src="/img/region-uae.jpg" alt="Burj Khalifa above the clouds in Dubai" width="1000" height="760" loading="lazy">
+                        <img src="/img/region-uae.jpg" style="object-position: center 85%;" alt="Burj Khalifa above the clouds in Dubai" width="1000" height="760" loading="lazy">
                     </div>
                     <div class="region-body">
                         <span class="region-badge">
